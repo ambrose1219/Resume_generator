@@ -11,7 +11,7 @@ A CLI tool that reads your resume content from plain `.txt` files and uses a loc
 ## How to Run
 
 ```
-python3 main.py gemma4:e4b
+python3 main.py <ollama_model_name>
 ```
 
 The output is saved to `output/resume.html` — open it in any browser.
