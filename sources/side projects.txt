@@ -1,0 +1,24 @@
+Project: OpenMetrics
+An open-source Python library I built and maintain for collecting and exporting application metrics to Prometheus and Datadog. Started it after struggling with fragmented instrumentation code across multiple services. The library provides a unified decorator-based API that auto-instruments function latency, error rates, and call counts with zero boilerplate code. Published to PyPI. Currently has 320+ GitHub stars, 15 external contributors, and is used in production by at least 3 companies. I review all PRs, manage releases, and handle issue triage.
+Tech: Python, Prometheus client, Datadog API, pytest, GitHub Actions, PyPI
+GitHub: github.com/alexchendev/openmetrics
+
+---
+
+Project: SQLift
+A CLI migration tool for PostgreSQL I wrote to solve a recurring pain point — running and rolling back database migrations safely without a full ORM. Features: dry-run mode, migration checksums to detect file tampering, automatic rollback on failure, and a lock mechanism to prevent concurrent runs. Used in production at a previous client engagement. Has a clean test suite with 94% coverage.
+Tech: Python, PostgreSQL, psycopg2, argparse, pytest
+GitHub: github.com/alexchendev/sqlift
+
+---
+
+Project: HomeEnergy Dashboard
+Personal IoT project monitoring household electricity consumption. A Raspberry Pi polls a smart meter API every 5 minutes, stores readings in InfluxDB, and visualises them in a Grafana dashboard. Sends a Telegram alert if daily usage exceeds a configurable threshold. Has been running continuously for 14 months with zero downtime.
+Tech: Python, InfluxDB, Grafana, Raspberry Pi, Telegram Bot API, systemd
+
+---
+
+Project: devenv
+A Bash + Python tool that bootstraps a reproducible development environment on a new Mac in under 5 minutes. Installs Homebrew packages, dotfiles, VS Code extensions, and language runtimes from a single YAML config file. Used by 3 colleagues at Atlassian.
+Tech: Python, Bash, YAML, Homebrew
+GitHub: github.com/alexchendev/devenv

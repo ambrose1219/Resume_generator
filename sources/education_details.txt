@@ -1,0 +1,20 @@
+University of Sydney
+Bachelor of Engineering (Software) Honours Class I
+2018 - 2022
+WAM: 82
+GPA: 3.9 / 4.0
+
+Thesis: "Automated Performance Regression Detection in Microservice Architectures"
+Received a High Distinction for the thesis.
+
+Relevant subjects:
+- Software Design Studio (94) — built a full-stack web app in a team of 5
+- Distributed Systems (88) — implemented a Raft consensus algorithm in Go
+- Database Management (85)
+- Machine Learning (81)
+- Operating Systems (79)
+- Computer Networks (77)
+
+Exchange semester at ETH Zurich, Switzerland — Semester 2, 2021
+Courses taken: Advanced Algorithms, Computer Vision
+Fully funded by the University of Sydney International Exchange Scholarship.

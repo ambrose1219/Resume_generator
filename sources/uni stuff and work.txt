@@ -1,0 +1,35 @@
+=== EDUCATION ===
+
+University of Sydney
+Bachelor of Engineering (Software) Honours Class I
+2018 - 2022
+WAM: 82, GPA: 3.9/4.0
+
+Subjects I did well in:
+- Software Design Studio (94)
+- Distributed Systems (88)
+- Database Management (85)
+- Machine Learning (81)
+- Operating Systems (79)
+
+Exchange semester at ETH Zurich, Switzerland, 2021
+Studied: Advanced Algorithms, Computer Vision
+
+=== WORK ===
+
+Backend Engineer – Atlassian
+Full time, Jan 2022 – present
+Sydney office
+
+What I did:
+- Designed and shipped a new notification service handling 2M+ events/day using Kafka and Python
+- Reduced p99 API latency from 800ms to 120ms by refactoring the caching layer with Redis
+- Mentored 2 junior engineers through onboarding and weekly 1:1s
+- Led migration of 3 legacy microservices from Python 2 to Python 3, including test suite rewrite
+- Wrote RFCs and design documents reviewed by 10+ engineers across 3 teams
+
+Software Engineer Intern – Canva
+Nov 2021 – Feb 2022 (summer internship)
+- Built an internal tool for design asset management using React and GraphQL
+- Improved CI pipeline speed by 40% by parallelising test jobs in GitHub Actions
+- Shipped feature flag infrastructure used by 5 product teams

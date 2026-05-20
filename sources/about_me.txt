@@ -1,0 +1,12 @@
+My name is Alex Chen
+I'm based in Sydney, NSW
+You can reach me at alex.chen.dev@gmail.com or call 0423 111 222
+
+LinkedIn: linkedin.com/in/alexchen-swe
+GitHub: github.com/alexchendev
+
+I'm a software engineer with 3 years of experience building web applications and data pipelines.
+I enjoy working on backend systems and have a passion for clean, well-tested code.
+
+AWS Certified Solutions Architect – Associate (2023, Amazon Web Services)
+Also completed the Google Data Analytics Certificate on Coursera in early 2022.

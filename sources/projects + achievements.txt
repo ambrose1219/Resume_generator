@@ -1,0 +1,21 @@
+=== PROJECTS ===
+
+Project: OpenMetrics
+An open-source Python library for collecting and exporting application metrics to Prometheus and Datadog. I built this after struggling with fragmented instrumentation code across multiple services at work. The library provides a unified decorator-based API that auto-instruments function latency, error rates, and call counts with zero boilerplate. It has 320+ GitHub stars, 15 contributors, and is used in production by 3 companies I'm aware of. I maintain the project, review PRs, and publish releases to PyPI.
+Tech: Python, Prometheus, Datadog API, pytest, GitHub Actions
+
+Project: SQLift
+A CLI tool for safely running and rolling back database migrations in PostgreSQL. Designed for teams who want migration safety without the overhead of a full ORM. Supports dry-run mode, migration checksums, and automatic rollback on failure. Used internally at a previous job.
+Tech: Python, PostgreSQL, argparse, psycopg2
+GitHub: github.com/alexchendev/sqlift
+
+Project: HomeEnergy Dashboard
+A personal IoT project monitoring my home's electricity usage using a smart meter API and a Raspberry Pi. Data is stored in InfluxDB and visualised with Grafana. Sends me a Telegram alert if daily usage exceeds a threshold.
+Tech: Python, InfluxDB, Grafana, Raspberry Pi, Telegram API
+
+=== ACHIEVEMENTS ===
+
+- Dean's List, University of Sydney 2020 and 2021 (top 5% of cohort both years)
+- Won 1st place at SydHacks 2022 (48-hour hackathon, 80 teams, built an accessibility tool for vision-impaired users)
+- Open source: OpenMetrics library on PyPI with 320+ GitHub stars
+- Speaker at PyCon AU 2023 — presented "Building Observable Python Services" to ~200 attendees

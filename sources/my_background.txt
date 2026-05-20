@@ -1,0 +1,10 @@
+Alex Chen
+alex.chen.dev@gmail.com
+0423 111 222
+Sydney, NSW, Australia
+
+LinkedIn: linkedin.com/in/alexchen-swe
+GitHub: github.com/alexchendev
+Portfolio: alexchen.dev
+
+I'm a backend-focused software engineer with 3 years of professional experience building scalable distributed systems and data pipelines. I graduated with First Class Honours from the University of Sydney and have since worked at Atlassian where I've grown from a junior to a mid-level engineer. I'm passionate about developer tooling, observability, and open-source software.

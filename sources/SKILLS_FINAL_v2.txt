@@ -1,0 +1,5 @@
+Programming languages: Python, Go, TypeScript, Java, SQL, Bash
+Web frameworks: FastAPI, Django, React, Next.js
+Databases: PostgreSQL, Redis, MongoDB, DynamoDB
+Cloud & DevOps: AWS (EC2, S3, Lambda, RDS, SQS), Docker, Kubernetes, Terraform, GitHub Actions, Datadog
+Other tools: Kafka, gRPC, Elasticsearch, Jira, Confluence

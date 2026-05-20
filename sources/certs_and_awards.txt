@@ -1,0 +1,22 @@
+=== CERTIFICATIONS ===
+
+AWS Certified Solutions Architect – Associate
+Amazon Web Services, passed March 2023
+Covers: VPC, EC2, S3, RDS, Lambda, IAM, CloudFormation, high availability architecture
+
+Google Data Analytics Certificate
+Coursera / Google, completed January 2022
+6-course program covering data cleaning, SQL, R, Tableau, and case studies
+
+Kubernetes Administrator (CKA)
+Cloud Native Computing Foundation, passed August 2023
+Hands-on exam covering cluster setup, networking, storage, and troubleshooting
+
+=== ACHIEVEMENTS ===
+
+- Dean's List, University of Sydney 2020 and 2021 — top 5% of Engineering cohort both years
+- 1st place at SydHacks 2022 — 48-hour hackathon with 80 teams, built an accessibility Chrome extension for vision-impaired users using computer vision and text-to-speech
+- International Exchange Scholarship, University of Sydney 2021 — competitive merit-based award covering full tuition at ETH Zurich
+- Speaker at PyCon AU 2023 — presented "Building Observable Python Services" to ~200 attendees, talk rated 4.7/5 by attendees
+- OpenMetrics open-source library: 320+ GitHub stars, used in production by 3 known companies, 15 external contributors
+- Recipient of the Atlassian Excellence Award Q3 2023 — team award for delivering the notifications platform rewrite on time and under budget

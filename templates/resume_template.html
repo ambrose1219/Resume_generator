@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ resume.personal_info.name }} - Resume</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #2c3e50;
+            background: #f4f5f7;
+            padding: 30px 0;
+        }
+
+        .resume {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px 60px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        header {
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 18px;
+            margin-bottom: 26px;
+        }
+
+        header h1 {
+            font-size: 30pt;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #1a252f;
+            margin-bottom: 8px;
+        }
+
+        .contact-line {
+            font-size: 10pt;
+            color: #555;
+        }
+
+        .contact-line span {
+            margin-right: 12px;
+        }
+
+        .contact-line span:not(:last-child)::after {
+            content: " |";
+            margin-left: 6px;
+            color: #aaa;
+        }
+
+        section {
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            font-size: 13pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #1a252f;
+            border-bottom: 1px solid #d0d0d0;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+
+        article {
+            margin-bottom: 14px;
+        }
+
+        article:last-child {
+            margin-bottom: 0;
+        }
+
+        h3 {
+            font-size: 11.5pt;
+            font-weight: 600;
+            color: #1a252f;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10pt;
+            color: #666;
+            margin-top: 2px;
+            margin-bottom: 6px;
+        }
+
+        .meta .right {
+            font-style: italic;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 4px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 3px;
+            font-size: 10.5pt;
+        }
+
+        ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #2c3e50;
+        }
+
+        .summary {
+            font-size: 10.5pt;
+            color: #444;
+            text-align: justify;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skills-list span {
+            background: #eef1f5;
+            color: #2c3e50;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 10pt;
+        }
+
+        .tech-line {
+            font-size: 9.5pt;
+            color: #666;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .resume {
+                box-shadow: none;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="resume">
+
+        <header>
+            <h1>{{ resume.personal_info.name }}</h1>
+            <div class="contact-line">
+                {% if resume.personal_info.email %}<span>{{ resume.personal_info.email }}</span>{% endif %}
+                {% if resume.personal_info.phone %}<span>{{ resume.personal_info.phone }}</span>{% endif %}
+                {% if resume.personal_info.location %}<span>{{ resume.personal_info.location }}</span>{% endif %}
+                {% if resume.personal_info.linkedIn %}<span><a href="{{ resume.personal_info.linkedIn }}">LinkedIn</a></span>{% endif %}
+                {% if resume.personal_info.github %}<span><a href="{{ resume.personal_info.github }}">GitHub</a></span>{% endif %}
+                {% if resume.personal_info.portfolio %}<span><a href="{{ resume.personal_info.portfolio }}">Portfolio</a></span>{% endif %}
+            </div>
+        </header>
+
+        {% if resume.personal_info.summary %}
+        <section>
+            <h2>Summary</h2>
+            <p class="summary">{{ resume.personal_info.summary }}</p>
+        </section>
+        {% endif %}
+
+        {% if resume.skills %}
+        <section>
+            <h2>Skills</h2>
+            <div class="skills-list">
+                {% for skill in resume.skills %}
+                <span>{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if resume.education %}
+        <section>
+            <h2>Education</h2>
+            {% for edu in resume.education %}
+            <article>
+                <h3>{{ edu.degree }}</h3>
+                <div class="meta">
+                    <span>{{ edu.institution }}</span>
+                    <span class="right">{{ edu.graduation_year }}</span>
+                </div>
+                {% if edu.gpa or edu.wam %}
+                <div class="meta">
+                    <span>
+                        {% if edu.gpa %}GPA: {{ edu.gpa }}{% endif %}
+                        {% if edu.gpa and edu.wam %} | {% endif %}
+                        {% if edu.wam %}WAM: {{ edu.wam }}{% endif %}
+                    </span>
+                </div>
+                {% endif %}
+                {% if edu.relevant_courses %}
+                <ul>
+                    {% for course in edu.relevant_courses %}
+                    <li>{{ course }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if resume.work_experience %}
+        <section>
+            <h2>Work Experience</h2>
+            {% for exp in resume.work_experience %}
+            <article>
+                <h3>{{ exp.job_title }}</h3>
+                <div class="meta">
+                    <span>{{ exp.company }}</span>
+                    <span class="right">{{ exp.period }}</span>
+                </div>
+                {% if exp.summary %}<p class="summary">{{ exp.summary }}</p>{% endif %}
+                {% if exp.responsibilities %}
+                <ul>
+                    {% for resp in exp.responsibilities %}
+                    <li>{{ resp }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if resume.projects %}
+        <section>
+            <h2>Projects</h2>
+            {% for proj in resume.projects %}
+            <article>
+                <h3>
+                    {% if proj.link %}<a href="{{ proj.link }}">{{ proj.name }}</a>{% else %}{{ proj.name }}{% endif %}
+                </h3>
+                {% if proj.technologies %}
+                <p class="tech-line">{{ proj.technologies | join(', ') }}</p>
+                {% endif %}
+                {% if proj.description %}<p class="summary">{{ proj.description }}</p>{% endif %}
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if resume.certifications %}
+        <section>
+            <h2>Certifications</h2>
+            {% for cert in resume.certifications %}
+            <article>
+                <h3>{{ cert.name }}</h3>
+                <div class="meta">
+                    <span>{{ cert.institution }}</span>
+                    <span class="right">{{ cert.date }}</span>
+                </div>
+                {% if cert.detail %}<p class="summary">{{ cert.detail }}</p>{% endif %}
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if resume.achievements %}
+        <section>
+            <h2>Achievements</h2>
+            {% for ach in resume.achievements %}
+            <article>
+                <h3>{{ ach.title }}</h3>
+                {% if ach.date %}
+                <div class="meta">
+                    <span class="right">{{ ach.date }}</span>
+                </div>
+                {% endif %}
+                {% if ach.description %}<p class="summary">{{ ach.description }}</p>{% endif %}
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+    </main>
+</body>
+</html>
