@@ -208,19 +208,19 @@ Content:
 }
 
 # Progress bar
-def print_progress(current_section: int, total_sections: int, label: str, width: int) -> None:
+def print_progress(current_section: int, total_sections: int, label: str) -> None:
     current_percent = int(current_section / total_sections * 10)
     bar = "█" * current_percent + " " * (10 - current_percent)
     print(f"\r  {label:<20}: |{bar}| {current_section}/{total_sections}                ", end="")
 
 # Classifying the content into different sections
-def context_labeling(content_dict: dict, model_name: str, width: int) -> dict:
+def context_labeling(content_dict: dict, model_name: str) -> dict:
     labeled_content = {}
     for keys in content_dict.keys():
         # Show progress bar for context labeling
         current_section = len(labeled_content) + 1
         total_sections = len(content_dict)
-        print_progress(current_section, total_sections, "Context Labeling", width)
+        print_progress(current_section, total_sections, "Context Labeling")
         # Generate response from Ollama and extract labels
         response = ollama.generate(model=model_name, prompt=LABELING_PROMPT.format(filename=keys, content=content_dict[keys]), format="json")
         result = json.loads(response['response'])
@@ -229,7 +229,7 @@ def context_labeling(content_dict: dict, model_name: str, width: int) -> dict:
     return labeled_content
 
 # Recursively generate each resume section and build the final JSON dictionary
-def generate_resume_section(content_dict: dict, labeled_content: dict, model_name: str, section: list, width: int) -> dict:
+def generate_resume_section(content_dict: dict, labeled_content: dict, model_name: str, section: list) -> dict:
     # Base case
     if len(section) == 0:
         return {}
@@ -241,13 +241,14 @@ def generate_resume_section(content_dict: dict, labeled_content: dict, model_nam
     # Show progress bar for resume section generation
     current_section = len(PROMPT_DICT) - len(section) + 1
     total_sections = len(PROMPT_DICT)
-    print_progress(current_section, total_sections, "Generating Resume", width)
+    print_progress(current_section, total_sections, "Generating Resume")
     # Generate response
     response = ollama.generate(model=model_name, prompt=PROMPT_DICT[section[0]].format(content=prompt_content), format="json")
-    return {section[0]: response['response']} | generate_resume_section(content_dict, labeled_content, model_name, section[1:], width)
+    return {section[0]: response['response']} | generate_resume_section(content_dict, labeled_content, model_name, section[1:])
 
 # Integrate function 
-def generate_resume_json(content_dict: dict, model_name: str, width: int) -> dict:
-    labeled_content = context_labeling(content_dict, model_name, width)
-    resume_json_dict = generate_resume_section(content_dict, labeled_content, model_name, list(PROMPT_DICT.keys()), width)
+def generate_resume_json(content_dict: dict, model_name: str) -> dict:
+    labeled_content = context_labeling(content_dict, model_name)
+    resume_json_dict = generate_resume_section(content_dict, labeled_content, model_name, list(PROMPT_DICT.keys()))
     return resume_json_dict
+
