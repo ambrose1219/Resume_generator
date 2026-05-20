@@ -29,7 +29,7 @@ def main():
             source_content = read_data(source_folder)
 
             # Interact with ollama
-            ollama_response = generate_resume_json(source_content, ollama_model_name, box_width)
+            ollama_response = generate_resume_json(source_content, ollama_model_name)
 
             # Parse the response and build the Resume object
             extracted_json = parse_response(ollama_response)
