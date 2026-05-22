@@ -54,7 +54,7 @@ If the folders were not preserved, recreate them manually in the same directory 
 
 The final structure should look like this:
 ```
-../
+~/
 ├── main.py
 ├── ai_agent.py
 ├── reader.py
